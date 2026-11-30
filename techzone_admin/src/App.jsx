@@ -7,7 +7,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to="/products" className="brand">OfficeMart Admin</Link>
+          <Link to="/products" className="brand">TechZone Admin</Link>
         </div>
       </header>
 

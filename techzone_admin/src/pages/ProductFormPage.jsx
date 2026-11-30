@@ -28,13 +28,15 @@ function validateForm(values) {
     errors.category = 'Vui lòng chọn danh mục';
   }
 
-  const price = Number(values.price);
-  if (values.price === '' || Number.isNaN(price) || price <= 0) {
+  const priceRaw = String(values.price).trim();
+  const price = Number(priceRaw);
+  if (priceRaw === '' || Number.isNaN(price) || price <= 0) {
     errors.price = 'Giá phải lớn hơn 0';
   }
 
-  const stock = Number(values.stock);
-  if (values.stock === '' || !Number.isInteger(stock) || stock < 0) {
+  const stockRaw = String(values.stock).trim();
+  const stock = Number(stockRaw);
+  if (stockRaw === '' || !Number.isInteger(stock) || stock < 0) {
     errors.stock = 'Tồn kho là số nguyên không âm';
   }
 
