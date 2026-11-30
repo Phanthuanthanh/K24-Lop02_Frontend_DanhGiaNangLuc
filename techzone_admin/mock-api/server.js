@@ -1,7 +1,3 @@
-// API mock của TechZone (không sửa). Chạy: npm run api (thường), npm run api:loi, npm run api:cham.
-// Mọi request có độ trễ ngẫu nhiên 200-1.500 ms.
-//   --mode loi  : mọi request GET /api/products trả 500.
-//   --mode cham : request GET /api/products có từ khoá q bắt đầu bằng "dien" trễ 2,5 giây; request khác trễ 0,1 giây.
 import http from 'node:http';
 import { categories, allProducts } from './data.js';
 
@@ -72,9 +68,9 @@ function xuLy(method, url, body) {
       const category = url.searchParams.get('category') || '';
       const status = url.searchParams.get('status') || '';
       let page = Number(url.searchParams.get('page') || 1);
-      let limit = Number(url.searchParams.get('limit') || 10);
+      let limit = Number(url.searchParams.get('limit') || 8);
       if (!Number.isInteger(page) || page < 1) page = 1;
-      if (!Number.isInteger(limit) || limit < 1) limit = 10;
+      if (!Number.isInteger(limit) || limit < 1) limit = 8;
       limit = Math.min(limit, 50);
       const loc = products
         .filter((p) => !q || boDau(p.name).includes(q) || boDau(p.sku).includes(q))

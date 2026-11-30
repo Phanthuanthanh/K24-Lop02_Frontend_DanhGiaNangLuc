@@ -1,6 +1,263 @@
-/* HOAN_THIEN: viết CSS cho bài làm tại đây (hoặc tách thành nhiều tệp CSS nhỏ). */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: #1f2937;
+  background-color: #f4f5f7;
+}
+
+a {
+  text-decoration: none;
+}
+
+.app-shell { min-height: 100vh; }
+
+.topbar {
+  background-color: #b91c1c;
+  color: #ffffff;
+  height: 52px;
+  display: flex;
+  align-items: center;
+}
+
+.topbar-inner {
+  width: 100%;
+  max-width: 2170px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.brand { color: #ffffff; font-size: 18px; font-weight: 700; }
+
+.main-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.page-title { margin: 0; font-size: 24px; font-weight: 700; color: #111827; }
+
+.btn-primary {
+  background-color: #b91c1c;
+  color: #ffffff;
+  border: 1px solid #b91c1c;
+  border-radius: 6px;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover { background-color: #991b1b; }
+
+.table-wrapper {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.product-table { width: 100%; border-collapse: collapse; text-align: left; }
+.product-table thead { background-color: #f9fafb; }
+.product-table th, .product-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+  vertical-align: middle;
+}
+.product-table th { font-weight: 600; color: #374151; }
+.product-table tbody tr:last-child td { border-bottom: none; }
+.cell-name { font-weight: 500; color: #111827; }
+.out-of-stock { color: #dc2626; font-weight: 600; }
+
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.status-active { background-color: #dcfce7; color: #15803d; }
+.status-inactive { background-color: #e5e7eb; color: #4b5563; }
+
+.action-buttons { display: inline-flex; gap: 8px; }
+.btn-action {
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 13px;
+  border-radius: 6px;
+  background-color: #ffffff;
+  cursor: pointer;
+}
+.btn-edit { border: 1px solid #d1d5db; color: #374151; }
+.btn-edit:hover { background-color: #f3f4f6; }
+.btn-delete { border: 1px solid #fca5a5; color: #dc2626; }
+.btn-delete:hover { background-color: #fef2f2; }
+
+.btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn-secondary:hover:not(:disabled) { background-color: #f9fafb; }
+
+.btn-danger {
+  background-color: #dc2626;
+  color: #ffffff;
+  border: 1px solid #dc2626;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-danger:hover:not(:disabled) { background-color: #b91c1c; }
+
+.toast {
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+  padding: 10px 14px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.state-box {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 32px 16px;
+  text-align: center;
+  color: #4b5563;
+}
+
+.alert-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background-color: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.btn-retry {
+  background-color: #ffffff;
+  color: #b91c1c;
+  border: 1px solid #fca5a5;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 680px;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600; color: #374151; }
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 9px 12px;
+  font-size: 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+.field-error { margin: 6px 0 0; font-size: 13px; color: #dc2626; }
+.form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 24, 39, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+}
+
+.modal-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 20px;
+  max-width: 420px;
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+.modal-title { margin: 0 0 8px; font-size: 18px; color: #111827; }
+.modal-body { margin: 0 0 16px; font-size: 14px; color: #4b5563; line-height: 1.5; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+@media (max-width: 767px) {
+  .main-container { padding: 16px 12px 32px; }
+  .table-wrapper { background: transparent; border: none; overflow: visible; }
+  .product-table, .product-table tbody, .product-table tr, .product-table td {
+    display: block;
+    width: 100%;
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  }
+  .product-table thead { display: none; }
+  .product-table tbody tr {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .product-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-bottom: none;
+    text-align: right;
+  }
+  .product-table td::before {
+    content: attr(data-label);
+    color: #6b7280;
+    font-weight: 400;
+    text-align: left;
+  }
+  .product-table td.cell-name { font-weight: 600; }
 }
